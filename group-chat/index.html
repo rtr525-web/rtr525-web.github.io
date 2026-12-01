@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Group Chat — PIN required</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#17181c;color:#f2f2ef;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .box{text-align:center;padding:32px 28px;max-width:340px}
+  .brand{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#c9a86a;margin-bottom:10px}
+  h1{font-size:22px;margin:0 0 8px}
+  p{color:#a7a7ad;font-size:14px;margin:0 0 22px}
+  input{width:180px;padding:12px;font-size:20px;text-align:center;letter-spacing:.35em;border-radius:10px;border:1px solid #3a3b41;background:#1f2025;color:#f2f2ef}
+  button{display:block;margin:16px auto 0;padding:12px 30px;font-size:16px;border:0;border-radius:10px;background:#c9a86a;color:#17181c;font-weight:600;cursor:pointer}
+  #err{color:#e07a7a;font-size:14px;min-height:20px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="box" id="box">
+  <div class="brand">Jayhil Media</div>
+  <h1>Group Chat</h1>
+  <p>This page is PIN-protected. Enter the PIN to continue.</p>
+  <form id="f">
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN" maxlength="12">
+    <button type="submit">Unlock</button>
+  </form>
+  <div id="err"></div>
+</div>
+<script>
+var SALT_HEX = "2d8c248f732574c95b27ac2b782ea746";
+var ITER = 250000;
+var IV_B64 = "vz9VlHjjtn9B7ryX";
+var DATA_B64 = "Rs37TuVyZCcW10Y9obksXEgmbXa5Gashwh8wHaAKM6mXzcXvv3r9d48ThW20xj4mWjh5LczGOVSniw3UbDsqYvZEB7UHVHFVMeu4Z+paNakDaoVvst/dATbJrFtTQR5dD0uJZdsboiwLofA+Dv3a/vUDiwFoeWQ16jaUMbyGj2I8mGmRgYxjo0vq5JzbUlG0RlPSYzPPnRq02gH4OKMvtJ5aSqjU5spAcMd0nffEye8/B1T3NHRTsDxvmFHPtVxnnGMZwKQzXetKXSS+du7D2o7WUv4f+blJNm+hxlU3RGL5hO/LG+S3F5qzb8mCxMMBCsvnasXy1FdprL2RSHf900xMn9C5PkmeyqUhhBQmsmmsFxIi8Hy2SM1PxdUFMhRjOWesG7xE+Uh4D0weBHqOHfztHZYCJ7NFUso/yPCX7hhUt3YBa5sa5TuWZoqCy+drE4fYwcUQPYeaRZ2ez8EhnXYDrNJnLPqOuPwSOPGO5Hj0vW94i7Sr0sO8dTkFXtruguR3pXNFk0Tc7g5EBKcSWAMeHkcjxD+a3+NwWX8zSqK/AuHBa07l/0E0L7Iy/VwMgQsfRoMKmI9FbHuJrT+clTcMdfiAyco8sOQ82OkbRRLga+QZxF4Borf6yVKLC6T/fTc7yrmsQrCbIZAbxA7CN5YH5pvnSIzgt4337Nokm1cVaL2gY2/aNI1QdqunSirG0j6ZWeSCnn3ZmKPas3Q5xDs+8LcWrqGdPNpunrr1rpyPc1Ltz9zUdotAEQGzvShqN9X1i5KlgYhviL04XeDF+v+Oq9lwBYT3paCP+DbRMh7eYEkUrSen/z2R15mb5ayp0mqru6nH5dzA9lXWy3x3nMiOn7DOfqftPNRA/Wx1WftcQLziq7gPMZya3uGXvibSwm688ga6QYcoPv3tNneC+iRm005hrZdklkjpqa0JtkPXiiXqGdEMAl+kqK+3+O61xg682mkEgYl3Y+kQpv4oRaPWkogrGU6e+rXaECsG8s+edBTaQnekYCpiAA0L0WYYw8BzA19Y5pqfyS3HZzvUQ9kwFxPashaFKRnE6PlTgNO/5K2WOBYmrrA3h2awN3s/XkQG54xtEgDz+KEE5RPCDFUJ2X+kGmavd7dybBd75IgkvIPwh1RDopGqNh2L9CfO1wWGUeFmYuLu0F6wUTq2RWl9z+TScoPt2MpvTLgJ9dRZH3pQp6pLIoilBoywJwNEkNcG1TubLXqZJE8XdJ0jtC9071PlfLSmb0C+VtxE23fTVKPVMf/fBt/PCF0rM3GtiXfzsqmBvXq7isjiWtnQ+UaRm2HYQIEkHFqgAK0VjOPlmZVgEZXWn7Xg2AShfBkor97RDO2zFS+poj2tXrUATmjPVTZzqNbsA9zR9lgKWRjnPwfcOLh6YR9Z+4nXbfnJw5YTOwc/ri+XlnMmYksYW/CoG92iqz+WcArpItU53dcGxvCmoGu7xuuaQOWz2UAFtZ9ffqXKU5dE96T6F5zfI/vjUgakBKdL00Bvq9clQVd9d4a9tHHoEMMVWMoH0cg4Gvh4u4d9iq4jY/OjRhVOcoWF/QJCxqZFvZ/dne9PiwP1I2oktBzjAIQ48G1lhPge4Kw71rg+LxUhnkImMqZoDvKAPu2OonQhf61CtP7R0R8P/julcOG9o5syteHLtqjfRnBEbo85srLYNq7SnrDAm1hCMYxjEkVvtSFf15Sebj7RMw8RRc252c41a+gaQHcqEgHCobBiO/kyj7ODNqzwy4kPrVVpLrR1Oznf";
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+function hex(s){var u=new Uint8Array(s.length/2);for(var i=0;i<u.length;i++)u[i]=parseInt(s.substr(i*2,2),16);return u;}
+async function tryKey(rawKey){
+  var key = await crypto.subtle.importKey('raw', rawKey, {name:'AES-GCM'}, true, ['decrypt']);
+  var pt = await crypto.subtle.decrypt({name:'AES-GCM', iv: b64(IV_B64)}, key, b64(DATA_B64));
+  return new TextDecoder().decode(pt);
+}
+function render(html){ document.open(); document.write(html); document.close(); }
+async function unlock(pin){
+  var enc = new TextEncoder().encode(pin);
+  var base = await crypto.subtle.importKey('raw', enc, 'PBKDF2', false, ['deriveBits']);
+  var bits = await crypto.subtle.deriveBits({name:'PBKDF2', salt: hex(SALT_HEX), iterations: ITER, hash:'SHA-256'}, base, 256);
+  var raw = new Uint8Array(bits);
+  var html = await tryKey(raw);
+  var b64key = btoa(String.fromCharCode.apply(null, Array.from(raw)));
+  try { localStorage.setItem('jm_hub_key', b64key); } catch(e) {}
+  try { document.cookie = 'jm_hub_key=' + encodeURIComponent(b64key) + '; domain=.jayhilmedia.com; path=/; max-age=31536000; Secure; SameSite=Lax'; } catch(e) {}
+  render(html);
+}
+(async function(){
+  var saved = null;
+  try { saved = localStorage.getItem('jm_hub_key'); } catch(e) {}
+  if (!saved) { try { var m = document.cookie.match(/(?:^|; )jm_hub_key=([^;]*)/); if (m) saved = decodeURIComponent(m[1]); } catch(e) {} }
+  if (saved) {
+    try { render(await tryKey(b64(saved))); return; } catch(e) { try{localStorage.removeItem('jm_hub_key');}catch(_){} }
+  }
+  document.getElementById('pin').focus();
+})();
+document.getElementById('f').addEventListener('submit', async function(ev){
+  ev.preventDefault();
+  var pin = document.getElementById('pin').value.trim();
+  var err = document.getElementById('err');
+  err.textContent = '';
+  try { await unlock(pin); }
+  catch(e) { err.textContent = 'Incorrect PIN.'; document.getElementById('pin').value=''; }
+});
+</script>
+</body>
+</html>

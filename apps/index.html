@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Apps — Status — PIN required</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#17181c;color:#f2f2ef;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .box{text-align:center;padding:32px 28px;max-width:340px}
+  .brand{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#c9a86a;margin-bottom:10px}
+  h1{font-size:22px;margin:0 0 8px}
+  p{color:#a7a7ad;font-size:14px;margin:0 0 22px}
+  input{width:180px;padding:12px;font-size:20px;text-align:center;letter-spacing:.35em;border-radius:10px;border:1px solid #3a3b41;background:#1f2025;color:#f2f2ef}
+  button{display:block;margin:16px auto 0;padding:12px 30px;font-size:16px;border:0;border-radius:10px;background:#c9a86a;color:#17181c;font-weight:600;cursor:pointer}
+  #err{color:#e07a7a;font-size:14px;min-height:20px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="box" id="box">
+  <div class="brand">Jayhil Media</div>
+  <h1>Apps — Status</h1>
+  <p>This page is PIN-protected. Enter the PIN to continue.</p>
+  <form id="f">
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN" maxlength="12">
+    <button type="submit">Unlock</button>
+  </form>
+  <div id="err"></div>
+</div>
+<script>
+var SALT_HEX = "2d8c248f732574c95b27ac2b782ea746";
+var ITER = 250000;
+var IV_B64 = "QlaDqQmK7loekJao";
+var DATA_B64 = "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";
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+function hex(s){var u=new Uint8Array(s.length/2);for(var i=0;i<u.length;i++)u[i]=parseInt(s.substr(i*2,2),16);return u;}
+async function tryKey(rawKey){
+  var key = await crypto.subtle.importKey('raw', rawKey, {name:'AES-GCM'}, true, ['decrypt']);
+  var pt = await crypto.subtle.decrypt({name:'AES-GCM', iv: b64(IV_B64)}, key, b64(DATA_B64));
+  return new TextDecoder().decode(pt);
+}
+function render(html){ document.open(); document.write(html); document.close(); }
+async function unlock(pin){
+  var enc = new TextEncoder().encode(pin);
+  var base = await crypto.subtle.importKey('raw', enc, 'PBKDF2', false, ['deriveBits']);
+  var bits = await crypto.subtle.deriveBits({name:'PBKDF2', salt: hex(SALT_HEX), iterations: ITER, hash:'SHA-256'}, base, 256);
+  var raw = new Uint8Array(bits);
+  var html = await tryKey(raw);
+  var b64key = btoa(String.fromCharCode.apply(null, Array.from(raw)));
+  try { localStorage.setItem('jm_hub_key', b64key); } catch(e) {}
+  try { document.cookie = 'jm_hub_key=' + encodeURIComponent(b64key) + '; domain=.jayhilmedia.com; path=/; max-age=31536000; Secure; SameSite=Lax'; } catch(e) {}
+  render(html);
+}
+(async function(){
+  var saved = null;
+  try { saved = localStorage.getItem('jm_hub_key'); } catch(e) {}
+  if (!saved) { try { var m = document.cookie.match(/(?:^|; )jm_hub_key=([^;]*)/); if (m) saved = decodeURIComponent(m[1]); } catch(e) {} }
+  if (saved) {
+    try { render(await tryKey(b64(saved))); return; } catch(e) { try{localStorage.removeItem('jm_hub_key');}catch(_){} }
+  }
+  document.getElementById('pin').focus();
+})();
+document.getElementById('f').addEventListener('submit', async function(ev){
+  ev.preventDefault();
+  var pin = document.getElementById('pin').value.trim();
+  var err = document.getElementById('err');
+  err.textContent = '';
+  try { await unlock(pin); }
+  catch(e) { err.textContent = 'Incorrect PIN.'; document.getElementById('pin').value=''; }
+});
+</script>
+</body>
+</html>
